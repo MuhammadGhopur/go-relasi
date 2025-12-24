@@ -1,0 +1,6 @@
+<form method="post" action="/category/update/{{ .category.ID }}">
+    <label for="">Nama</label>
+    <input type="text" name="name" value="{{ .category.Name }}">
+    <button>Simpan</button>
+    <a href="/category">Kembali</a>
+</form>

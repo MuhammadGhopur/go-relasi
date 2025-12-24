@@ -1,0 +1,21 @@
+<form method="post" action="/product/update/{{ .product.ID }}">
+    <label>Nama Produk</label><br>
+    <input type="text" name="name" value="{{ .product.Name }}"><br><br>
+
+
+    <label>Harga</label><br>
+    <input type="number" name="price" value="{{ .product.Price }}"><br><br>
+
+    <label>Kategori</label><br>
+    <select name="category_id">
+        {{ range .categories }}
+            <option value="{{ .ID }}"
+                {{ if eq .ID $.product.CategoryID }}selected{{ end }}>
+                {{ .Name }}
+            </option>
+        {{ end }}
+    </select><br><br>
+
+    <button type="submit">Update</button>
+    <a href="/category">Kembali</a>
+</form>

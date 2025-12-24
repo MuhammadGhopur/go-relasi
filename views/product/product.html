@@ -1,0 +1,29 @@
+<a href="/product/create">Tambah</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nama</th>
+            <th>Harga</th>
+            <th>Kategori</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{ range .products }}
+        <tr>
+            <td>{{ .ID }}</td>
+            <td>{{ .Name }}</td>
+            <td>{{ .Price }}</td>
+            <td>{{ .Category.Name }}</td>
+            <td>
+                <a href="/product/update/{{ .ID }}">Edit</a>
+                <a href="/product/delete/{{ .ID }}" onclick="return confirm('Hapus?')">Hapus</a>
+            </td>
+        </tr>
+        {{ end }}
+    </tbody>
+</table>
+
+<a href="/category">Kategori</a>

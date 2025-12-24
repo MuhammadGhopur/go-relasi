@@ -1,0 +1,10 @@
+<form method="post" action="/product/create">
+    <input type="text" name="name" placeholder="Nama" required>
+    <input type="text" name="price" placeholder="Harga" required>
+    <select name="category_id">
+        {{ range .categories }}
+            <option value="{{ .ID }}">{{ .Name }}</option>
+        {{ end }}
+    </select>
+    <button>Tambahkan</button>
+</form>
